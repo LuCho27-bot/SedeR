@@ -4,11 +4,11 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" styleClass="fondo" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" styleClass="fondo" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox alignment="CENTER_LEFT" minHeight="85.0" prefHeight="85.0" prefWidth="200.0" spacing="15.0" styleClass="encabezado">
          <padding>
@@ -42,5 +42,16 @@
             <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" styleClass="boton-menu" text="Salir" />
          </children>
       </HBox>
+      <StackPane fx:id="panelContenido" prefHeight="570.0" prefWidth="1200.0" styleClass="bienvenida-titulo" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox maxHeight="230.0" maxWidth="520.0" prefHeight="230.0" prefWidth="520.0" spacing="15.0" styleClass="panel-bienvenida" StackPane.alignment="CENTER">
+               <children>
+                  <Label fx:id="lbleneltaller" styleClass="bienvenida-titulo" text="En el taller!" />
+                  <Label fx:id="lblsistemaOyG" styleClass="bienvenida-subtitulo" text="Sistema de organización y gestión" />
+                  <Label fx:id="lblcontinuar" styleClass="bienvenida-texto" text="Selecciona una opción para continuar" />
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
    </children>
 </VBox>
