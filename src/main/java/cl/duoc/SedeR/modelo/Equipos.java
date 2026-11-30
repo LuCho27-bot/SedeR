@@ -10,7 +10,7 @@ public class Equipos extends Producto implements IReparable {
     private String tipoDisco;
     private String cpu;
     private String gpu;
-    private String falla:
+    private String falla;
     private boolean estado;
 
     public Equipos(String nombre, String marca, String modelo,
