@@ -12,13 +12,13 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
-
 
 public class MainControladora {
 
-
+    @FXML private Label lblhora;
     @FXML private Button btnInicio;
     @FXML private Button btnEquipos;
     @FXML private Button btnModificar;
@@ -29,10 +29,10 @@ public class MainControladora {
     @FXML private Label lblEnElTaller;
     @FXML private Label lblsistema;
     @FXML private Label lblContinuar;
-    @FXML private void initialize() {
-
-
-
+    @FXML private void initialize(){
+        lblhora.setText(LocalTime.now().format(
+                DateTimeFormatter.ofPattern("HH:mm:ss")
+        ));
     }
 
 
