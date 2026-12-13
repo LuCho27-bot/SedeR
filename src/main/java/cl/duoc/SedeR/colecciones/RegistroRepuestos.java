@@ -14,7 +14,7 @@ public class RegistroRepuestos{
 
     //Agregar
     public void agregarRepuestos(Repuestos repuestos){
-        Repuestos existente = buscarRepuestos(repuestos.getCodigo())
+        Repuestos existente = buscarRepuestos(repuestos.getCodigo());
         if (existente != null){
             existente.agregarStock(repuestos.getStock());
         }else{
@@ -55,4 +55,20 @@ public class RegistroRepuestos{
         }
     }
 
+    public ArrayList<Repuestos> obtenerRepuestos  () {
+        return new ArrayList<>(listaRepuestos);
+    }
+
+    //Modificar Repuesto
+    public boolean modificarRespuestos(int codigo, Repuestos repuesto){
+        Repuestos repuestos = buscarRepuestos(codigo);
+        if(repuestos != null){
+            repuesto.setNombre(repuesto.getNombre());
+            repuesto.setMarca(repuesto.getMarca());
+            repuesto.setStock(repuesto.getStock());
+            repuesto.setValor(repuesto.getValor());
+            return true;
+        }
+        return false;
+    }
 }

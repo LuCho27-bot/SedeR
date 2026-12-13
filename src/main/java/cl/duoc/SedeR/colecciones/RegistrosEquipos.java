@@ -15,9 +15,9 @@ public class RegistrosEquipos {
 
     //Agregar
     public void agregarEquipos(Equipos equipos){
-        if(!listaEquipos.contains(equipos)){
+        if(!existirCodigo(equipos.getCodigoEquipo())){
             listaEquipos.add(equipos);
-        }else{
+        } else {
             System.out.println("El equipos ya existe");
         }
     }
@@ -70,6 +70,32 @@ public class RegistrosEquipos {
         }
     }
 
+    //Obtener Equipo
+    public ArrayList<Equipos> getListaEquipos() {
+        return new ArrayList<>(listaEquipos);
+    }
 
+    //Modificar Equipós
+    public boolean modificarEquipo(Equipos equipos){
+    Equipos existente = buscarEquipo(equipos.getCodigoEquipo());
+        if(existente!=null){
+            existente.setCodigoEquipo(equipos.getCodigoEquipo());
+            existente.setNombre(equipos.getNombre());
+            existente.setMarca(equipos.getMarca());
+            existente.setModelo(equipos.getModelo());
+            existente.setRam(equipos.getRam());
+            existente.setDiscoDuro(equipos.getDiscoDuro());
+            existente.setTipoDisco(equipos.getTipoDisco());
+            existente.setCpu(equipos.getCpu());
+            existente.setGpu(equipos.getGpu());
+            existente.setFalla(equipos.getFalla());
+            existente.setEstado(equipos.isEstado());
+            return true;
+
+
+        }
+        return false;
+
+    }
 
 }
