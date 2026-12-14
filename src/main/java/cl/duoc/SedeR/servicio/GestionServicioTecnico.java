@@ -6,12 +6,12 @@ import cl.duoc.SedeR.modelo.Repuestos;
 import java.util.ArrayList;
 
 
-public class GestionServivioTecnico {
+public class GestionServicioTecnico {
     private RegistrosEquipos registroEquipos;
     private RegistroRepuestos registroRepuestos;
 
     //Constructor
-    public GestionServivioTecnico() {
+    public GestionServicioTecnico() {
         registroEquipos = new RegistrosEquipos();
         registroRepuestos = new RegistroRepuestos();
 
