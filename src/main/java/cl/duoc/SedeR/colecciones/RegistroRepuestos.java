@@ -63,10 +63,10 @@ public class RegistroRepuestos{
     public boolean modificarRespuestos(int codigo, Repuestos repuesto){
         Repuestos repuestos = buscarRepuestos(codigo);
         if(repuestos != null){
-            repuesto.setNombre(repuesto.getNombre());
-            repuesto.setMarca(repuesto.getMarca());
-            repuesto.setStock(repuesto.getStock());
-            repuesto.setValor(repuesto.getValor());
+            repuestos.setNombre(repuesto.getNombre());
+            repuestos.setMarca(repuesto.getMarca());
+            repuestos.setStock(repuesto.getStock());
+            repuestos.setValor(repuesto.getValor());
             return true;
         }
         return false;
