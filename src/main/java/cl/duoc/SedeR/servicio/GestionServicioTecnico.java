@@ -4,84 +4,94 @@ import cl.duoc.SedeR.colecciones.RegistroRepuestos;
 import cl.duoc.SedeR.modelo.Equipos;
 import cl.duoc.SedeR.modelo.Repuestos;
 import java.util.ArrayList;
+import cl.duoc.SedeR.repository.EquiposRepository;
+import cl.duoc.SedeR.repository.RepuestosRepository;
 
 
 public class GestionServicioTecnico {
     private RegistrosEquipos registroEquipos;
     private RegistroRepuestos registroRepuestos;
+    private EquiposRepository equiposRepository;
+    private RepuestosRepository repuestosRepository;
 
     //Constructor
     public GestionServicioTecnico() {
         registroEquipos = new RegistrosEquipos();
         registroRepuestos = new RegistroRepuestos();
+        equiposRepository = new EquiposRepository();
+        repuestosRepository = new RepuestosRepository();
 
     }
 
     //Agregar Equipo
     public void agregarEquipos(Equipos equipo){
-        registroEquipos.agregarEquipos(equipo);
+
+        equiposRepository.agregarEquipos(equipo);
     }
 
     //Agregar Repuestos
     public void agregarRepuesto(Repuestos repuesto){
-        registroRepuestos.agregarRepuestos(repuesto);
+        repuestosRepository.agregarRepuesto(repuesto);
     }
 
     //Buscar
     public Equipos buscarEquipo(int codigoEquipo){
-       return registroEquipos.buscarEquipo(codigoEquipo);
+       return equiposRepository.obtenerEquipos(codigoEquipo);
     }
 
     public Repuestos buscarRepuesto(int codigo){
-       return registroRepuestos.buscarRepuestos(codigo);
+       return repuestosRepository.obtenerRepuesto(codigo);
     }
 
     //Modificar
     public boolean modificarEquipo(Equipos equipos){
-      return  registroEquipos.modificarEquipo(equipos);
+      return  equiposRepository.modificarEquipos(equipos);
     }
 
     public boolean modificarRepuesto(int codigo, Repuestos repuestos){
-      return  registroRepuestos.modificarRespuestos(codigo, repuestos);
+      if (codigo != repuestos.getCodigo()){
+          return false;
+      }
+      return repuestosRepository.modificarRepuesto(repuestos);
     }
 
     // Eliminar
     public void eliminarEquipo(int codigoEquipo){
-        registroEquipos.eliminarEquipo(codigoEquipo);
+        equiposRepository.eliminarEquipos(codigoEquipo);
     }
 
     public void eliminarRepuesto(int codigo){
-        registroRepuestos.eliminarRepuestos(codigo);
+        repuestosRepository.eliminarRepuesto(codigo);
     }
 
     //Obtener lista de equipos
 
     public ArrayList<Equipos>obtenerEquipo() {
-        return registroEquipos.getListaEquipos();
+        return new ArrayList<>(equiposRepository.obtenerEquipos());
     }
     public ArrayList<Repuestos>obtenerRepuesto() {
-        return registroRepuestos.obtenerRepuestos();
+        return new ArrayList<>(repuestosRepository.obtenerRepuestos());
     }
 
     //Agregar Stock
     public boolean agregarStock(int codigo, int cantidad){
-        Repuestos repuestos = registroRepuestos.buscarRepuestos(codigo);
+        Repuestos repuestos = repuestosRepository.obtenerRepuesto(codigo);
 
         if (repuestos != null && cantidad > 0){
             repuestos.agregarStock(cantidad);
-            return true;
+            return repuestosRepository.modificarRepuesto(repuestos);
         }
         return false;
     }
 
     //Descontar Stock
     public boolean descontarStock(int codigo, int cantidad){
-        Repuestos repuestos = registroRepuestos.buscarRepuestos(codigo);
+        Repuestos repuestos = repuestosRepository.obtenerRepuesto(codigo);
 
         if (repuestos != null && cantidad > 0
                 && cantidad <= repuestos.getStock()){
             repuestos.descontarStock(cantidad);
-            return true;
+            return repuestosRepository.modificarRepuesto(repuestos);
         }
         return false;
     }

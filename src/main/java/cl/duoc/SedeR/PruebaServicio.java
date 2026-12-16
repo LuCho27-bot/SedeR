@@ -67,13 +67,13 @@ public class PruebaServicio {
 
 
         //Prueba eliminar equipo
-        servicio.eliminarEquipo(201);
+        //servicio.eliminarEquipo(201);
 
         System.out.println("Repuesto eliminado");
         System.out.println(servicio.obtenerEquipo());
 
         //Prueba eliminar repuestos
-        servicio.eliminarRepuesto(101);
+        //servicio.eliminarRepuesto(101);
 
         System.out.println("Repuesto eliminado");
         System.out.println(servicio.obtenerRepuesto());

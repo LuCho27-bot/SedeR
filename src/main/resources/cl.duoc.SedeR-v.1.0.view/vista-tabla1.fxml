@@ -31,6 +31,13 @@
         <Button fx:id="btnInicio" mnemonicParsing="false" onAction="#irInicio" prefHeight="40.0" prefWidth="180.0" styleClass="boton-menu" text="Inicio" />
         <Button fx:id="btnEquipos" mnemonicParsing="false" onAction="#irEquipos" prefHeight="40.0" prefWidth="180.0" styleClass="boton-menu boton-activo" text="Equipos" />
         <Button fx:id="btnModificar" mnemonicParsing="false" onAction="#irModificar" prefHeight="40.0" prefWidth="180.0" styleClass="boton-menu" text="Modificar" />
+        <Button mnemonicParsing="false" onAction="#agregarEquipo" prefHeight="40.0" prefWidth="150.0" styleClass="boton" text="Agregar" />
+        <Button mnemonicParsing="false"
+                onAction="#eliminarSeleccionado"
+                prefHeight="40.0"
+                prefWidth="150.0"
+                styleClass="boton"
+                text="Eliminar" />
         <Button fx:id="btnComponentes" mnemonicParsing="false" onAction="#irComponentes" prefHeight="40.0" prefWidth="180.0" styleClass="boton-menu" text="Componentes" />
         <Button fx:id="btnSalir" mnemonicParsing="false" onAction="#salir" prefHeight="40.0" prefWidth="180.0" styleClass="boton-menu" text="Salir" />
     </HBox>
